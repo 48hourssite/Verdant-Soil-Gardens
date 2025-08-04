@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdant Soil Gardens | Sustainable Landscape Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --deep-green: #2d6a4f;
+            --soft-beige: #f5f0e1;
+            --dark-grey: #333333;
+            --light-accent: #81b29a;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lora', serif;
+            color: var(--dark-grey);
+            line-height: 1.7;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--soft-beige);
+            padding: 1.8rem 0;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-green);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-align: center;
+            flex-grow: 1;
+            position: relative;
+            display: inline-block;
+            padding: 0 1rem;
+        }
+        
+        .logo:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background-color: var(--deep-green);
+            transition: var(--transition);
+        }
+        
+        .logo:hover:after {
+            width: 90%;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.8rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-grey);
+            font-size: 1.15rem;
+            position: relative;
+            transition: var(--transition);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--deep-green);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--deep-green);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.15)), 
+                        url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1.5px;
+            line-height: 1.15;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        
+        .hero h1:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.8rem;
+            animation: bounce 2s infinite;
+        }
+        
+        /* Philosophy Section */
+        .philosophy {
+            background-color: var(--soft-beige);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .leaf-decoration {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 15rem;
+            color: var(--deep-green);
+            z-index: 0;
+        }
+        
+        .leaf-1 {
+            top: 50px;
+            left: 50px;
+            transform: rotate(-15deg);
+        }
+        
+        .leaf-2 {
+            bottom: 50px;
+            right: 50px;
+            transform: rotate(25deg);
+        }
+        
+        .philosophy-content {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .philosophy h2 {
+            font-size: 2.8rem;
+            color: var(--deep-green);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1.5rem;
+        }
+        
+        .philosophy h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: var(--deep-green);
+            border-radius: 2px;
+        }
+        
+        .philosophy p {
+            font-size: 1.4rem;
+            color: var(--dark-grey);
+            margin-top: 3rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 2rem;
+            background: linear-gradient(to bottom, var(--soft-beige) 0%, #fff 100%);
+            position: relative;
+        }
+        
+        .gallery h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--deep-green);
+            margin-bottom: 4rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        
+        .gallery h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: var(--deep-green);
+        }
+        
+        .gallery-grid {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            aspect-ratio: 4/3;
+            transition: var(--transition);
+            transform: translateY(0);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+        
+        .gallery-item:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 60%);
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover:after {
+            opacity: 0.9;
+        }
+        
+        /* Testimonial Section */
+        .testimonial {
+            background: linear-gradient(to right, var(--deep-green) 0%, #1d4f3a 100%);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
+        }
+        
+        .testimonial-content {
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--soft-beige);
+            position: relative;
+            padding: 0 1rem;
+        }
+        
+        .quote-icon {
+            font-size: 6rem;
+            color: rgba(245, 240, 225, 0.15);
+            margin-bottom: 2rem;
+        }
+        
+        .testimonial p {
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            position: relative;
+            padding: 0 2rem;
+        }
+        
+        .testimonial .author {
+            font-size: 1.3rem;
+            font-weight: 500;
+            font-style: normal;
+            letter-spacing: 0.5px;
+            color: rgba(245, 240, 225, 0.9);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--soft-beige);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .contact h2 {
+            font-size: 2.8rem;
+            color: var(--deep-green);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        
+        .contact h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: var(--deep-green);
+        }
+        
+        .contact p {
+            font-size: 1.3rem;
+            color: var(--dark-grey);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-email {
+            font-size: 1.6rem;
+            color: var(--deep-green);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 1rem 2rem;
+            border: 2px solid var(--deep-green);
+            border-radius: 50px;
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-email:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .contact-email:hover:before {
+            left: 100%;
+        }
+        
+        .contact-email:hover {
+            background-color: var(--deep-green);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(45, 106, 79, 0.3);
+        }
+        
+        .service-area {
+            font-size: 1.2rem;
+            color: var(--dark-grey);
+            margin-top: 3rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--deep-green);
+            color: rgba(245, 240, 225, 0.8);
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links a {
+            color: rgba(245, 240, 225, 0.8);
+            font-size: 1.4rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1000px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .nav-links {
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            .nav-links {
+                gap: 1.8rem;
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+                padding-bottom: 1rem;
+            }
+            
+            .hero h1:after {
+                width: 100px;
+            }
+            
+            .philosophy h2,
+            .gallery h2,
+            .contact h2 {
+                font-size: 2.3rem;
+            }
+            
+            .philosophy p,
+            .testimonial p {
+                font-size: 1.2rem;
+            }
+            
+            .quote-icon {
+                font-size: 4rem;
+            }
+            
+            .testimonial p {
+                font-size: 1.5rem;
+            }
+            
+            .contact-email {
+                font-size: 1.3rem;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .leaf-decoration {
+                font-size: 10rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial {
+                clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+            }
+            
+            .testimonial p {
+                font-size: 1.3rem;
+            }
+            
+            .contact {
+                padding: 6rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#our-work">Our Work</a></li>
+                <li><a href="#philosophy">Philosophy</a></li>
+            </ul>
+            <a href="#" class="logo">Verdant Soil Gardens</a>
+            <ul class="nav-links">
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Creating Harmony Between Home and Nature</h1>
+        </div>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <!-- Philosophy Section -->
+    <section class="philosophy" id="philosophy">
+        <i class="fas fa-leaf leaf-decoration leaf-1"></i>
+        <i class="fas fa-leaf leaf-decoration leaf-2"></i>
+        <div class="philosophy-content">
+            <h2>Sustainable, Thoughtful Garden Design</h2>
+            <p>We believe a garden should be a sanctuary. At Verdant Soil Gardens, we use native plants and sustainable practices to design breathtaking outdoor spaces that thrive in the Portland climate and reflect your personal style. Our approach combines artistic vision with ecological responsibility to create landscapes that are both beautiful and beneficial to the local ecosystem.</p>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section class="gallery" id="our-work">
+        <h2>Our Work</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Modern garden patio design">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Native wildflower garden">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Stone water feature in garden">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1594818379496-da1e345b0ded?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Sustainable garden pathway">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1542601905990-0b557a5a8b44?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Eco-friendly garden design">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Native plant garden">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonial Section -->
+    <section class="testimonial">
+        <div class="testimonial-content">
+            <div class="quote-icon">
+                <i class="fas fa-quote-right"></i>
+            </div>
+            <p>They transformed our chaotic backyard into a peaceful oasis. Their attention to detail and passion for nature is evident in every corner.</p>
+            <p class="author">- Sarah & Tom P., Portland</p>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2>Let's Create Your Garden Sanctuary</h2>
+            <p>To begin the design process, please reach out to us by email. We'll schedule a consultation to discuss your vision and how we can bring it to life.</p>
+            <a href="mailto:design@verdantsoilpdx.com" class="contact-email">design@verdantsoilpdx.com</a>
+            <p class="service-area">Serving the greater Portland, Oregon area</p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p>© 2025 Verdant Soil Gardens. Sustainable Landscape Design in Portland, Oregon</p>
+    </footer>
+    
+    <script>
+        // Simple scroll animation for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Animation for gallery items when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.style.opacity = 0;
+            item.style.transform = 'translateY(30px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
